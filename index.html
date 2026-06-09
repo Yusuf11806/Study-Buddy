@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy // Peer Connection Network</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#brandGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#059669" />
+                            <stop offset="100%" stop-color="#10b981" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                StudyBuddy
+            </div>
+            <div id="authHeaderActions"></div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <aside class="card" id="authSideCard">
+            <div id="authGate">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab-btn active" id="tabLoginBtn" onclick="switchAuthMode('login')">Sign In</button>
+                    <button type="button" class="auth-tab-btn" id="tabRegisterBtn" onclick="switchAuthMode('register')">Create Account</button>
+                </div>
+
+                <form id="authForm">
+                    <div class="form-group">
+                        <label for="authEmail">Academic Email</label>
+                        <input type="email" id="authEmail" class="form-control" placeholder="filbert.tanuarta@binus.ac.id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="authPassword">Password</label>
+                        <input type="password" id="authPassword" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" id="authSubmitBtn">Access Dashboard</button>
+                </form>
+            </div>
+
+            <div id="profileSection" style="display: none;">
+                <div class="user-greeting">Welcome, <span id="userGreetingName">User</span>!</div>
+                <div class="card-subtitle" style="margin-bottom:1.25rem;">Keep your data updated to ensure accurate network matching values.</div>
+                
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profName">Full Name</label>
+                        <input type="text" id="profName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profMajor">Major Program</label>
+                        <input type="text" id="profMajor" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profSubject">Core Objective</label>
+                        <select id="profSubject" class="form-control" required>
+                            <option value="Java Programming">Java Programming</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Network Engineering">Network Engineering</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Data Structures">Data Structures</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="profSkill">Top Expertise</label>
+                        <input type="text" id="profSkill" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profStudyMode">Preferred Preference Mode</label>
+                        <select id="profStudyMode" class="form-control" required onchange="toggleModeFields()">
+                            <option value="Online">Online / Remote Network</option>
+                            <option value="Onsite">Onsite / Campus Grounds</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="onlineFieldBlock">
+                        <label for="profRoomLink">Virtual Room Link (Optional)</label>
+                        <input type="url" id="profRoomLink" class="form-control" placeholder="https://binus.zoom.us/j/...">
+                    </div>
+
+                    <div class="form-group" id="onsiteFieldBlock" style="display: none;">
+                        <label for="profLocation">Campus Location / Base Room</label>
+                        <input type="text" id="profLocation" class="form-control" placeholder="E.g., Anggrek Campus Library, Floor 3">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profBio">About & Context</label>
+                        <textarea id="profBio" class="form-control" rows="2" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Weekly Windows Availability</label>
+                        <div class="schedule-matrix">
+                            <button type="button" class="matrix-cell" data-day="Mon" data-slot="Morning">Mon AM</button>
+                            <button type="button" class="matrix-cell" data-day="Mon" data-slot="Afternoon">Mon PM</button>
+                            <button type="button" class="matrix-cell" data-day="Tue" data-slot="Morning">Tue AM</button>
+                            <button type="button" class="matrix-cell" data-day="Tue" data-slot="Afternoon">Tue PM</button>
+                            <button type="button" class="matrix-cell" data-day="Wed" data-slot="Morning">Wed AM</button>
+                            <button type="button" class="matrix-cell" data-day="Wed" data-slot="Afternoon">Wed PM</button>
+                            <button type="button" class="matrix-cell" data-day="Thu" data-slot="Morning">Thu AM</button>
+                            <button type="button" class="matrix-cell" data-day="Thu" data-slot="Afternoon">Thu PM</button>
+                            <button type="button" class="matrix-cell" data-day="Fri" data-slot="Morning">Fri AM</button>
+                            <button type="button" class="matrix-cell" data-day="Fri" data-slot="Afternoon">Fri PM</button>
+                        </div>
+                    </div>
+
+                    <button type="submit">Update Active Profile</button>
+                </form>
+            </div>
+        </aside>
+
+        <main>
+            <div class="feed-meta-row">
+                <div class="stat-block">
+                    <div class="stat-val" id="totalNodes">0</div>
+                    <div class="stat-lbl">Network Peers</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-val" style="color: #10b981;">Local</div>
+                    <div class="stat-lbl">Storage Engine</div>
+                </div>
+                <div class="stat-block">
+                    <div class="stat-val" style="color: #059669;" id="currentMatchingEngine">Static</div>
+                    <div class="stat-lbl">Matching State</div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <label for="filterSubject">Filter Topic:</label>
+                <select id="filterSubject" class="filter-select">
+                    <option value="All">All Active Subjects</option>
+                    <option value="Java Programming">Java Programming</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Network Engineering">Network Engineering</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Data Structures">Data Structures</option>
+                </select>
+            </div>
+
+            <div id="buddyList" class="buddy-grid"></div>
+        </main>
+    </div>
+
+    <div id="chatWidget" class="chat-widget" style="display: none;">
+        <div class="chat-widget-header">
+            <span id="chatWidgetTargetName" style="font-weight:700;">Chatting with...</span>
+            <button onclick="closeChatWidget()" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer; font-weight:800;">&times;</button>
+        </div>
+        <div id="chatWidgetBody" class="chat-widget-body"></div>
+        <form id="chatWidgetForm" class="chat-widget-footer">
+            <input type="text" id="chatWidgetInput" placeholder="Write a local simulated message..." required autocomplete="off">
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
